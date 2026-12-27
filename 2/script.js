@@ -1,0 +1,23 @@
+//  https://api.exchangerate-api.com
+const apikey = 'c62b75b2e4148e327048068c';
+
+const btn = document.getElementById("btn");
+btn.addEventListener("click",
+()=>loadTable());
+
+async function loadTable() {
+const curr = document.getElementById("curr");
+currvalue = curr.value;
+const newcurr = document.getElementById("newcurr");
+newcurrvalue = newcurr.value;
+const amount = document.getElementById("amount");
+amountvalue = amount.value;
+
+ const res = await fetch("https://v6.exchangerate-api.com/v6/"+apikey+"/pair/"+currvalue+"/"+newcurrvalue+"/"+amountvalue+"/");
+ const rate = await res.json();
+    console.log(rate);
+    console.log(rate.conversion_result);
+    const result = document.getElementById("conversion_result");
+    result.textContent = rate.conversion_result;
+ }; 
+
