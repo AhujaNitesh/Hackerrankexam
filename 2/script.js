@@ -20,13 +20,17 @@ try{
     const result = document.getElementById("conversion_result");
     result.textContent = rate.conversion_result;
     if (!res.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+      
     }
     return await res.json();
     } catch (error) {
     // Catches network errors AND thrown HTTP errors
     console.error('Fetch failed:', error.message);
+    const result = document.getElementById("conversion_result");
+    result.textContent = "Enter valid country code!";
     throw error;
+    
   }
  }; 
 
