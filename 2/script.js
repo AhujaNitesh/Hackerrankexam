@@ -1,4 +1,6 @@
 //  https://api.exchangerate-api.com
+
+//mam told to handle exception if not making dropdown
 const apikey = 'c62b75b2e4148e327048068c';
 
 const btn = document.getElementById("btn");
